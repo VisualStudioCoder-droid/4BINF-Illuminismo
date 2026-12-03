@@ -5,34 +5,99 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>4BINF – Il secolo dei Lumi</title>
 <style>
-:root{color-scheme:dark;--bg:#101827;--panel:#1b2940;--accent:#e7bd73;--text:#f4f0e8;--muted:#c1c8d2}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#263b59 0,#101827 55%);color:var(--text);font:16px/1.6 Georgia,serif;min-height:100vh}
-header,main,footer{width:min(940px,calc(100% - 32px));margin:auto}header{text-align:center;padding:72px 0 38px}
-.eyebrow{color:var(--accent);letter-spacing:.16em;text-transform:uppercase;font:700 .76rem Arial,sans-serif}
-h1{font-size:clamp(2.7rem,8vw,5rem);line-height:1.04;margin:14px 0}header p:last-child{max-width:650px;margin:18px auto;color:var(--muted);font-size:1.12rem}
-h2{font-size:1.45rem;margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{display:block;text-decoration:none;color:inherit;background:linear-gradient(145deg,#233650,#18253a);border:1px solid #40516a;border-radius:16px;padding:22px;min-height:160px;transition:transform .2s,border-color .2s}
-.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--accent);outline:none}
-.num{font:700 .7rem Arial,sans-serif;letter-spacing:.12em;color:var(--accent)}h3{font-size:1.45rem;margin:16px 0 5px}.card p{margin:0;color:var(--muted)}.arrow{float:right;color:var(--accent);font-size:1.3rem}
-footer{text-align:center;color:var(--muted);padding:44px 0 28px;font: .85rem Arial,sans-serif}
+:root{--ink:#2b1d14;--mu:#6b5646;--gold:#c8901d;--gold2:#8a5a0e;--cream:#fff8ea;--blue:#2f55b8;--red:#cf3b30;--serif:"Playfair Display","Didot","Bodoni MT","Baskerville","Palatino Linotype",Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:17px/1.65 var(--serif);min-height:100vh;overflow-x:hidden;background:radial-gradient(circle at 50% -10%,#ffe9a8 0,#fff3d6 28%,#fde6dc 62%,#f6e2ee 100%) fixed}
+.tri{height:7px;background:linear-gradient(90deg,var(--blue) 0 33.3%,#fff 33.3% 66.6%,var(--red) 66.6%);box-shadow:0 1px 0 #0001}
+header{position:relative;text-align:center;padding:64px 16px 30px;isolation:isolate}
+.sun{position:absolute;left:50%;top:-320px;width:1100px;height:1100px;margin-left:-550px;z-index:-1;border-radius:50%;background:repeating-conic-gradient(from 0deg,#ffd45e55 0 5deg,#fff0 5deg 10deg);-webkit-mask:radial-gradient(circle,#000 0,#0000 68%);mask:radial-gradient(circle,#000 0,#0000 68%);animation:spin 140s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.eyebrow{font:700 .78rem/1 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
+.fl{display:block;font-size:2.2rem;color:var(--gold);margin:10px 0 0;text-shadow:0 0 18px #ffd45e;animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{to{text-shadow:0 0 34px #ffb300;transform:scale(1.08)}}
+h1{font-size:clamp(2.8rem,9vw,6rem);line-height:1.02;margin:6px 0 4px;font-weight:800;letter-spacing:-.01em}
+h1 em{font-style:italic;background:linear-gradient(100deg,#b8730a,#f5c542 35%,#c8901d 55%,#ffe08a 75%,#b8730a);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+.it{font-style:italic;color:var(--gold2);font-size:1.35rem;margin:0}
+.lead{max-width:640px;margin:16px auto 0;color:var(--mu)}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffc93c;box-shadow:0 0 10px 3px #ffd45e;opacity:0;animation:rise 7s ease-in infinite;z-index:-1}
+@keyframes rise{0%{opacity:0;transform:translateY(40px)}20%{opacity:.9}100%{opacity:0;transform:translateY(-200px)}}
+.band{overflow:hidden;white-space:nowrap;background:var(--ink);color:#ffe9b0;padding:9px 0;font-style:italic;letter-spacing:.06em;border-block:2px solid var(--gold)}
+.band div{display:inline-block;animation:slide 38s linear infinite}
+.band span{margin:0 18px}.band b{color:var(--gold);font-style:normal}
+@keyframes slide{to{transform:translateX(-50%)}}
+main,footer{width:min(1040px,calc(100% - 32px));margin:auto}
+.quote{margin:46px auto 10px;max-width:760px;text-align:center;background:var(--cream);border:2px solid var(--gold);border-radius:22px;padding:26px 24px 20px;position:relative;box-shadow:0 14px 34px #8a5a0e26,inset 0 0 0 6px #fff8ea,inset 0 0 0 7px #c8901d55}
+.quote small{font:700 .7rem Arial,sans-serif;letter-spacing:.2em;color:var(--gold2);text-transform:uppercase}
+.quote blockquote{margin:10px 0 4px;font-size:clamp(1.3rem,3.6vw,1.9rem);line-height:1.3;font-style:italic;transition:opacity .35s}
+.quote .tr{color:var(--mu);margin:0 0 8px;transition:opacity .35s}
+.quote .who{font-weight:700;color:var(--gold2)}
+.quote button{margin-top:12px;font:700 .85rem Arial,sans-serif;border:2px solid var(--ink);background:var(--ink);color:#ffe9b0;border-radius:999px;padding:9px 20px;cursor:pointer;transition:transform .2s,background .2s}
+.quote button:hover{transform:scale(1.05);background:var(--red);border-color:var(--red)}
+.quote a{color:var(--gold2)}
+h2{text-align:center;font-size:clamp(1.7rem,4vw,2.4rem);margin:50px 0 6px}
+.orn{display:flex;align-items:center;gap:14px;max-width:420px;margin:0 auto 28px;color:var(--gold)}
+.orn:before,.orn:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#0000,var(--gold))}.orn:after{transform:scaleX(-1)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px 22px;padding-bottom:20px}
+.card{--c:#c8901d;display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fffdf7;border:2px solid var(--c);border-radius:150px 150px 22px 22px;padding:30px 22px 24px;text-align:center;position:relative;overflow:hidden;box-shadow:0 10px 26px #4a2a0f1c;transition:transform .3s,box-shadow .3s}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:170px;background:radial-gradient(circle at 50% 0,var(--c) 0,#fff0 75%);opacity:.28;transition:opacity .3s}
+.card:hover,.card:focus-visible{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 22px 40px color-mix(in srgb,var(--c) 45%,transparent);outline:none}
+.card:hover:before,.card:focus-visible:before{opacity:.55}
+.card:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.num{position:relative;width:66px;height:66px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-size:1.6rem;font-weight:800;box-shadow:0 0 0 5px #fffdf7,0 0 0 7px var(--c)}
+.card h3{position:relative;font-size:1.65rem;margin:14px 0 0;line-height:1.1}
+.yr{position:relative;font:700 .75rem Arial,sans-serif;letter-spacing:.14em;color:var(--mu);margin:4px 0 10px}
+.card p{position:relative;margin:0;color:var(--mu);font-size:.97rem}
+.card q,.card em.q{position:relative;display:block;font-style:italic;font-size:1.02rem;color:var(--ink);margin:12px 0 10px;quotes:"« " " »"}
+.go{position:relative;margin-top:auto;padding-top:14px;font:700 .78rem Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--c);filter:brightness(.8)}
+.go i{display:inline-block;transition:transform .25s}.card:hover .go i{transform:translateX(7px)}
+footer{text-align:center;padding:30px 0 34px;color:var(--mu);font-size:.95rem}
+footer b{display:block;font-size:1.25rem;color:var(--ink);letter-spacing:.05em;margin-bottom:6px}
+footer b span:nth-child(1){color:var(--blue)}footer b span:nth-child(3){color:var(--red)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.spark{display:none}}
 </style>
 </head>
 <body>
+<div class="tri" aria-hidden="true"></div>
 <header>
+<div class="sun" aria-hidden="true"></div>
 <p class="eyebrow">4BINF · Progetto di classe · Filosofia</p>
-<h1>Il secolo<br>dei Lumi</h1>
-<p>Un percorso realizzato dalla classe 4BINF per conoscere i protagonisti dell’Illuminismo, le loro idee e il loro contributo alla cultura europea.</p>
+<span class="fl" aria-hidden="true">⚜</span>
+<h1>Il secolo<br>dei <em>Lumi</em></h1>
+<p class="lead">Un percorso realizzato dalla classe 4BINF per conoscere i protagonisti dell’Illuminismo, le loro idee e il loro contributo alla cultura europea. Entra nel salotto: cinque pensatori francesi ti aspettano.</p>
 </header>
+<div class="band" aria-hidden="true"><div id="band"></div></div>
 <main>
-<h2>I protagonisti dell’Illuminismo</h2>
+<section class="quote" aria-live="polite">
+<small>Un pensiero, un filosofo</small>
+<blockquote id="qf"></blockquote>
+<p class="who"><span id="qw"></span></p>
+<button type="button" id="qb">Altra citazione ✦</button>
+</section>
+<h2>I protagonisti</h2>
+<div class="orn" aria-hidden="true">⚜</div>
 <nav class="grid" aria-label="Pagine dei filosofi">
-<a class="card" href="voltaire/index.html"><span class="num">01 / FILOSOFO</span><span class="arrow">↗</span><h3>Voltaire</h3><p>La tolleranza, la libertà di pensiero e la critica del fanatismo.</p></a>
-<a class="card" href="montesquieu/index.html"><span class="num">02 / FILOSOFO</span><span class="arrow">↗</span><h3>Montesquieu</h3><p>La separazione dei poteri e l’organizzazione dello Stato.</p></a>
-<a class="card" href="rousseau/index.html"><span class="num">03 / FILOSOFO</span><span class="arrow">↗</span><h3>Rousseau</h3><p>Il contratto sociale, la sovranità popolare e l’uguaglianza.</p></a>
-<a class="card" href="diderot/index.html"><span class="num">04 / FILOSOFO</span><span class="arrow">↗</span><h3>Diderot</h3><p>L’Encyclopédie, la conoscenza e la diffusione del sapere.</p></a>
-<a class="card" href="dalembert/index.html"><span class="num">05 / FILOSOFO</span><span class="arrow">↗</span><h3>d’Alembert</h3><p>La ragione, la scienza e l’organizzazione delle conoscenze.</p></a>
+<a class="card" style="--c:#d99a0b" href="voltaire/index.html"><span class="num" aria-hidden="true">I</span><h3>Voltaire</h3><div class="yr">1694 – 1778</div><q>Bisogna coltivare il nostro giardino.</q><p>La tolleranza, la libertà di pensiero e la critica del fanatismo.</p><span class="go">Entra <i>→</i></span></a>
+<a class="card" style="--c:#cf3b30" href="montesquieu/index.html"><span class="num" aria-hidden="true">II</span><h3>Montesquieu</h3><div class="yr">1689 – 1755</div><q>Il potere arresti il potere.</q><p>La separazione dei poteri e l’organizzazione dello Stato.</p><span class="go">Entra <i>→</i></span></a>
+<a class="card" style="--c:#4f9a5a" href="rousseau/index.html"><span class="num" aria-hidden="true">III</span><h3>Rousseau</h3><div class="yr">1712 – 1778</div><q>L’uomo è nato libero.</q><p>Il contratto sociale, la sovranità popolare e l’uguaglianza.</p><span class="go">Entra <i>→</i></span></a>
+<a class="card" style="--c:#b8447f" href="diderot/index.html"><span class="num" aria-hidden="true">IV</span><h3>Diderot</h3><div class="yr">1713 – 1784</div><q>Nessun uomo ha ricevuto dalla natura il diritto di comandare agli altri.</q><p>L’Enciclopedia, la conoscenza e la diffusione del sapere.</p><span class="go">Entra <i>→</i></span></a>
+<a class="card" style="--c:#3f66cf" href="dalembert/index.html"><span class="num" aria-hidden="true">V</span><h3>d’Alembert</h3><div class="yr">1717 – 1783</div><em class="q">Discorso preliminare (1751)</em><p>La ragione, la scienza e l’organizzazione delle conoscenze.</p><span class="go">Entra <i>→</i></span></a>
 </nav>
 </main>
-<footer>4BINF · Progetto scolastico di filosofia · L’Illuminismo</footer>
+<footer><b><span>Libertà</span> · Uguaglianza · <span>Fraternità</span></b>4BINF · Progetto scolastico di filosofia · L’Illuminismo<br>Viva i Lumi! ⚜</footer>
+<script>
+const Q=[
+['Bisogna coltivare il nostro giardino.','Voltaire, Candido (1759)','voltaire/index.html'],
+['Occorre che, per la disposizione delle cose, il potere arresti il potere.','Montesquieu, Lo spirito delle leggi, XI, 4 (1748)','montesquieu/index.html'],
+['L’uomo è nato libero, e dovunque è in catene.','Rousseau, Il contratto sociale (1762)','rousseau/index.html'],
+['Nessun uomo ha ricevuto dalla natura il diritto di comandare agli altri.','Diderot, Enciclopedia, voce «Autorità politica» (1751)','diderot/index.html']];
+let i=Math.floor(Math.random()*Q.length);
+const $=id=>document.getElementById(id);
+function show(){const q=Q[i];$('qf').textContent='«'+q[0]+'»';$('qw').innerHTML='— <a href="'+q[2]+'">'+q[1]+'</a> <span style="font-weight:400;color:var(--mu)">(traduzione)</span>'}
+$('qb').onclick=()=>{const e=[$('qf')];e.forEach(x=>x.style.opacity=0);setTimeout(()=>{i=(i+1)%Q.length;show();e.forEach(x=>x.style.opacity=1)},300)};show();
+const W=['Libertà','Ragione','Tolleranza','Sapere','Enciclopedia','Uguaglianza','Progresso','Fraternità','Lumi','Spirito'];
+const row=W.map(w=>'<span>'+w+'</span><b>⚜</b>').join('');$('band').innerHTML=row+row+row+row;
+const h=document.querySelector('header');for(let k=0;k<16;k++){const s=document.createElement('span');s.className='spark';s.style.left=(6+Math.random()*88)+'%';s.style.top=(30+Math.random()*60)+'%';s.style.animationDelay=(Math.random()*7)+'s';s.style.animationDuration=(5+Math.random()*5)+'s';h.appendChild(s)}
+</script>
 </body>
 </html>
