@@ -10,7 +10,7 @@
 body{margin:0;color:var(--ink);font:17px/1.65 var(--serif);min-height:100vh;overflow-x:hidden;background:radial-gradient(circle at 50% -10%,#ffe9a8 0,#fff3d6 28%,#fde6dc 62%,#f6e2ee 100%) fixed}
 .tri{height:7px;background:linear-gradient(90deg,var(--blue) 0 33.3%,#fff 33.3% 66.6%,var(--red) 66.6%);box-shadow:0 1px 0 #0001}
 header{position:relative;text-align:center;padding:64px 16px 30px;isolation:isolate}
-.sun{position:absolute;left:50%;top:-320px;width:1100px;height:1100px;margin-left:-550px;z-index:-1;border-radius:50%;background:repeating-conic-gradient(from 0deg,#ffd45e55 0 5deg,#fff0 5deg 10deg);-webkit-mask:radial-gradient(circle,#000 0,#0000 68%);mask:radial-gradient(circle,#000 0,#0000 68%);animation:spin 140s linear infinite}
+.sun{pointer-events:none;position:absolute;left:50%;top:-320px;width:1100px;height:1100px;margin-left:-550px;z-index:-1;border-radius:50%;background:repeating-conic-gradient(from 0deg,#ffd45e55 0 5deg,#fff0 5deg 10deg);-webkit-mask:radial-gradient(circle,#000 0,#0000 68%);mask:radial-gradient(circle,#000 0,#0000 68%);animation:spin 140s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .eyebrow{font:700 .78rem/1 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
 .fl{display:block;font-size:2.2rem;color:var(--gold);margin:10px 0 0;text-shadow:0 0 18px #ffd45e;animation:glow 3s ease-in-out infinite alternate}
@@ -20,7 +20,7 @@ h1 em{font-style:italic;background:linear-gradient(100deg,#b8730a,#f5c542 35%,#c
 @keyframes shine{to{background-position:-220% 0}}
 .it{font-style:italic;color:var(--gold2);font-size:1.35rem;margin:0}
 .lead{max-width:640px;margin:16px auto 0;color:var(--mu)}
-.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffc93c;box-shadow:0 0 10px 3px #ffd45e;opacity:0;animation:rise 7s ease-in infinite;z-index:-1}
+.spark{pointer-events:none;position:absolute;width:6px;height:6px;border-radius:50%;background:#ffc93c;box-shadow:0 0 10px 3px #ffd45e;opacity:0;animation:rise 7s ease-in infinite;z-index:-1}
 @keyframes rise{0%{opacity:0;transform:translateY(40px)}20%{opacity:.9}100%{opacity:0;transform:translateY(-200px)}}
 .band{overflow:hidden;white-space:nowrap;background:var(--ink);color:#ffe9b0;padding:9px 0;font-style:italic;letter-spacing:.06em;border-block:2px solid var(--gold)}
 .band div{display:inline-block;animation:slide 38s linear infinite}
