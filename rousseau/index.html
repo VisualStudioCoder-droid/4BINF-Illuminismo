@@ -1,3 +1,12 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rousseau – I Lumi in rete</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
     :root {
         --ink-dark: #1c1915;
@@ -750,6 +759,20 @@
         section { padding: 1.8rem 1.3rem; }
         .speech-bubble { font-size: 1.2rem; padding: 1.2rem; }
     }
+
+    /* Pulsante per tornare alla homepage */
+    nav a.home-btn {
+        border: 1px solid var(--gold-antique);
+        color: var(--gold-bright);
+        background: rgba(212, 175, 55, 0.08);
+    }
+    nav a.home-btn:hover {
+        background: var(--burgundy-wax);
+        border-color: var(--gold-bright);
+        color: var(--parchment-light);
+    }
+    nav a.home-btn:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+    section { scroll-margin-top: 84px; }
 </style>
 
 
@@ -760,6 +783,7 @@
 </header>
 
 <nav>
+    <a class="home-btn" href="../index.html" aria-label="Torna alla home page del progetto">← Torna alla home</a>
     <a href="#biografia">Biografia</a>
     <a href="#opere">Opere</a>
     <a href="#temi">Temi Chiave</a>
@@ -1040,7 +1064,7 @@
             titolo: "Progetto di costituzione per la Corsica",
             anno: "1765",
             sottotitolo: "Leggi concrete per un popolo fiero e libero",
-            citazione: "«C'è ancora in Europa un paese capace di ricevere una legislazione: è l'isola di Corsica.»",
+            citazione: "«C'è ancora in Europa un paese capace di ricevere una legislazione: è l'isola di Corsica.» (Il contratto sociale, II, 10)",
             spiegazione: "Non ti accontenti della teoria astratta: vuoi applicare i principi di uguaglianza, sobrietà agricola e indipendenza nazionale a una comunità reale pronta a conquistare la propria libertà."
         }
     };
@@ -1388,3 +1412,5 @@
         }
     }
 </script>
+</body>
+</html>
